@@ -1,0 +1,82 @@
+<section>
+  <div class="dashboard-header">
+    <h1>Dashboard de {{usuario.nombre}}</h1>
+    <p>{{usuario.email}}</p>
+  </div>
+
+  <div class="card">
+    <h2>Crear tablero</h2>
+    <form id="crearTableroForm">
+      <input type="text" id="nombreTablero" placeholder="Nombre del tablero" required>
+      <input type="text" id="descripcionTablero" placeholder="Descripción">
+      <button type="submit">Crear tablero</button>
+    </form>
+    <p id="tableroMessage"></p>
+  </div>
+
+  <div class="tableros-grid">
+    {{#each tableros}}
+      <article class="tablero card">
+        <div class="tablero-header">
+          <div>
+            <h3>{{this.nombre}}</h3>
+            <p>{{this.descripcion}}</p>
+          </div>
+          <div class="inline-actions">
+            <button class="btn-small editar-tablero" data-id="{{this.id}}" data-nombre="{{this.nombre}}" data-descripcion="{{this.descripcion}}">Editar</button>
+            <button class="btn-small danger eliminar-tablero" data-id="{{this.id}}">Eliminar</button>
+          </div>
+        </div>
+
+        <form class="crearListaForm" data-tablero-id="{{this.id}}">
+          <input type="text" name="nombre" placeholder="Nueva lista" required>
+          <button type="submit">Agregar lista</button>
+        </form>
+
+        <div class="listas-grid">
+          {{#each this.Lista}}
+            <section class="lista">
+              <div class="lista-header">
+                <h4>{{this.nombre}}</h4>
+                <div class="inline-actions">
+                  <button class="btn-small editar-lista" data-id="{{this.id}}" data-nombre="{{this.nombre}}">Editar</button>
+                  <button class="btn-small danger eliminar-lista" data-id="{{this.id}}">Eliminar</button>
+                </div>
+              </div>
+
+              <form class="crearTarjetaForm" data-lista-id="{{this.id}}">
+                <input type="text" name="titulo" placeholder="Nueva tarjeta" required>
+                <input type="text" name="descripcion" placeholder="Descripción">
+                <button type="submit">Agregar tarjeta</button>
+              </form>
+
+              <ul class="tarjetas">
+                {{#each this.Tarjeta}}
+                  <li class="tarjeta-item">
+                    <div>
+                      <strong>{{this.titulo}}</strong>
+                      <p>{{this.descripcion}}</p>
+                      <small>Estado: {{this.estado}}</small>
+                    </div>
+                    <div class="inline-actions">
+                      <button class="btn-small editar-tarjeta"
+                        data-id="{{this.id}}"
+                        data-titulo="{{this.titulo}}"
+                        data-descripcion="{{this.descripcion}}"
+                        data-estado="{{this.estado}}">
+                        Editar
+                      </button>
+                      <button class="btn-small danger eliminar-tarjeta" data-id="{{this.id}}">
+                        Eliminar
+                      </button>
+                    </div>
+                  </li>
+                {{/each}}
+              </ul>
+            </section>
+          {{/each}}
+        </div>
+      </article>
+    {{/each}}
+  </div>
+</section>
